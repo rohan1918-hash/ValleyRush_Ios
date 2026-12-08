@@ -29,12 +29,6 @@ struct GoogleAuthResult: Sendable {
     let idToken: String
 }
 
-struct AppleAuthResult: Sendable {
-    let identityToken: String
-    let fullName: String?
-    let email: String?
-}
-
 @MainActor
 final class SocialAuthManager: NSObject {
     static let shared = SocialAuthManager()

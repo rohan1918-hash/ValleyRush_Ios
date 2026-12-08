@@ -15,7 +15,6 @@ enum ApiConstants {
     static let refresh        = "/api/auth/refresh"
     static let me             = "/api/auth/me"
     static let signupCheck    = "/api/auth/signup-check"
-    static let verifyPhone    = "/api/auth/verify-phone"
     static let forgotPassword = "/api/auth/forgot-password"
     static let resetPassword  = "/api/auth/reset-password"
 

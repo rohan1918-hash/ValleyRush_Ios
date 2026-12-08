@@ -464,7 +464,6 @@ struct GroceryHomeView: View {
         .liquidGlassCard(cornerRadius: Brand.radiusLg, tint: Brand.lavender, tintOpacity: 0.85)
         .padding(.horizontal, 16)
         .padding(.top, 18)
-        .smoothScrollCard(axis: .vertical)
     }
 }
 

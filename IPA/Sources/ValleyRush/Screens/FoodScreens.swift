@@ -384,7 +384,6 @@ struct FoodHomeView: View {
                             .liquidGlassCard(cornerRadius: 18, tint: .white, tintOpacity: 0.96)
                         }
                         .buttonStyle(SpringPressStyle())
-                        .carouselDepthCard()
                     }
                 }
                 .padding(.horizontal, 16)
@@ -1618,7 +1617,6 @@ private struct DishCustomizationSheet: View {
                             .padding(8)
                             .frame(width: 128)
                             .liquidGlassCard(cornerRadius: 15, tint: .white, tintOpacity: 0.96)
-                            .smoothScrollCard(axis: .horizontal)
                         }
                     }
                     .padding(.vertical, 2)

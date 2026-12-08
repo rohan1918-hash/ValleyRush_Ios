@@ -59,7 +59,6 @@ struct CartView: View {
                                         }) {
                                             cartItemCard(item)
                                         }
-                                        .smoothScrollCard(axis: .vertical)
                                     }
                                 }
                             }

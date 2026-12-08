@@ -30,8 +30,6 @@ enum Brand {
     // Burnished Saffron Gold & Bronze accents over neutral White + Obsidian surfaces.
     static let violet       = Color.adaptive(light: 0xB56E15, dark: 0xF0B95A)
     static let violetDeep   = Color.adaptive(light: 0x8E530B, dark: 0xF7D388)
-    static let violetDarker = Color.adaptive(light: 0x161920, dark: 0xFFF4DF)
-    static let violetBright = Color.adaptive(light: 0xCE8422, dark: 0xE2A544)
     static let lilac        = Color.adaptive(light: 0xC6B79E, dark: 0x6E6454)
     static let lavender     = Color.adaptive(light: 0xF0EFEA, dark: 0x1C1E25)
     static let lavenderTile = Color.adaptive(light: 0xE9E7E0, dark: 0x23262F)
@@ -567,21 +565,6 @@ struct ShimmerModifier: ViewModifier {
     }
 }
 
-struct SkeletonBox: View {
-    @Environment(\.colorScheme) private var colorScheme
-    var width: CGFloat? = nil
-    var height: CGFloat = 14
-    var cornerRadius: CGFloat = 8
-    var tint: Color = Brand.lavender
-
-    var body: some View {
-        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .fill(tint)
-            .frame(width: width, height: height)
-            .shimmer(highlightColor: colorScheme == .dark ? .white.opacity(0.16) : .white.opacity(0.72))
-    }
-}
-
 struct SpringPressStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var scale: CGFloat = 0.985
@@ -714,16 +697,6 @@ extension View {
         } else {
             self
         }
-    }
-
-    @ViewBuilder
-    func smoothScrollCard(axis: Axis = .vertical) -> some View {
-        self
-    }
-
-    @ViewBuilder
-    func carouselDepthCard() -> some View {
-        self
     }
 
     func styledInputField(cornerRadius: CGFloat = 12, fill: Color = Brand.card) -> some View {
