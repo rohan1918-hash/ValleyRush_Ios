@@ -220,7 +220,7 @@ final class AppState: ObservableObject {
         await refreshSession()
         await loadAppConfig()
         refreshCatalogIfNeeded()
-        await PushNotificationManager.shared.syncTokenIfSignedIn()
+        await PushNotificationManager.shared.refreshAuthorizationStatus()
     }
 
     func loadAppConfig() async {
@@ -356,6 +356,7 @@ final class AppState: ObservableObject {
     }
 
     func logout() async {
+        await PushNotificationManager.shared.unregisterCurrentToken()
         if let token = TokenStorage.getToken() {
             _ = try? await ApiClient.shared.postJSON(ApiConstants.logout, headers: ["Authorization": "Bearer \(token)"])
         }

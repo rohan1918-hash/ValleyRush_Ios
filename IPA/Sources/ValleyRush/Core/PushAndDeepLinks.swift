@@ -142,6 +142,8 @@ enum DeepLinkParser {
 final class PushNotificationManager: ObservableObject {
     static let shared = PushNotificationManager()
 
+    @Published private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
+
     var onDeepLink: ((DeepLinkDestination) -> Void)?
     var onForegroundPush: (() -> Void)?
 
@@ -149,10 +151,24 @@ final class PushNotificationManager: ObservableObject {
     private var syncedToken: String?
     private var hasPromptedThisLaunch = false
 
-    private init() {}
+    private init() {
+        Task { await refreshAuthorizationStatus() }
+    }
 
-    func requestAuthorizationAndRegister() {
-        guard !hasPromptedThisLaunch else {
+    func refreshAuthorizationStatus() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        authorizationStatus = settings.authorizationStatus
+        switch settings.authorizationStatus {
+        case .authorized, .provisional, .ephemeral:
+            UIApplication.shared.registerForRemoteNotifications()
+            await syncTokenIfSignedIn()
+        default:
+            break
+        }
+    }
+
+    func requestAuthorizationAndRegister(fromUserAction: Bool = false) {
+        if !fromUserAction && hasPromptedThisLaunch {
             UIApplication.shared.registerForRemoteNotifications()
             return
         }
@@ -160,17 +176,31 @@ final class PushNotificationManager: ObservableObject {
         Task {
             let center = UNUserNotificationCenter.current()
             let settings = await center.notificationSettings()
+            authorizationStatus = settings.authorizationStatus
             switch settings.authorizationStatus {
             case .notDetermined:
                 let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+                let updated = await center.notificationSettings()
+                authorizationStatus = updated.authorizationStatus
                 if granted {
                     UIApplication.shared.registerForRemoteNotifications()
                 }
             case .authorized, .provisional, .ephemeral:
                 UIApplication.shared.registerForRemoteNotifications()
-            default:
+                await syncTokenIfSignedIn()
+            case .denied:
+                if fromUserAction {
+                    openNotificationSettings()
+                }
+            @unknown default:
                 break
             }
+        }
+    }
+
+    func openNotificationSettings() {
+        if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+            UIApplication.shared.open(url)
         }
     }
 
@@ -197,6 +227,19 @@ final class PushNotificationManager: ObservableObject {
         } catch {
             // Silent retry on next foreground / auth event so missing push backend endpoint never disrupts UI.
         }
+    }
+
+    func unregisterCurrentToken() async {
+        guard let token = syncedToken ?? cachedToken, TokenStorage.getToken() != nil else {
+            syncedToken = nil
+            return
+        }
+        _ = try? await ApiClient.shared.requestData(
+            "DELETE",
+            path: ApiConstants.deviceToken,
+            body: ["token": token, "platform": "IOS"]
+        )
+        syncedToken = nil
     }
 
     func clearSyncedTokenFlag() {

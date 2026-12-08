@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 // MARK: - Profile Hub
 
@@ -748,6 +749,8 @@ struct NotificationsView: View {
 
 struct SettingsView: View {
     @EnvironmentObject private var appState: AppState
+    @Environment(\.scenePhase) private var scenePhase
+    @ObservedObject private var pushManager = PushNotificationManager.shared
     @AppStorage("vr_appearance") private var appearanceRaw: String = AppAppearance.system.rawValue
     @State private var notifyOrders = true
     @State private var notifyOffers = true
@@ -777,6 +780,10 @@ struct SettingsView: View {
                 }
 
                 settingsSection("Notifications") {
+                    pushPermissionRow
+
+                    settingsDivider
+
                     SettingsToggleRow(
                         icon: "shippingbox.fill",
                         title: "Order & delivery updates",
@@ -855,12 +862,58 @@ struct SettingsView: View {
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .task {
+            await pushManager.refreshAuthorizationStatus()
             if let p = try? await CommerceService.fetchProfile() {
                 notifyOrders = p.notifyOrders
                 notifyOffers = p.notifyOffers
             }
             loaded = true
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await pushManager.refreshAuthorizationStatus() }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var pushPermissionRow: some View {
+        let status = pushManager.authorizationStatus
+        let enabled = status == .authorized || status == .provisional || status == .ephemeral
+        let denied = status == .denied
+        Button {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            pushManager.requestAuthorizationAndRegister(fromUserAction: true)
+        } label: {
+            HStack(spacing: 12) {
+                settingsIconTile(enabled ? "bell.badge.fill" : "bell.slash.fill")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("iOS Push Alerts")
+                        .font(Brand.font(14.5, weight: .semibold))
+                        .foregroundStyle(Brand.ink)
+                    Text(
+                        enabled
+                            ? "Live order alerts enabled on this iPhone"
+                            : (denied ? "Disabled in iOS Settings · Tap to open" : "Tap to allow push notifications")
+                    )
+                    .font(Brand.font(11.5))
+                    .foregroundStyle(Brand.muted)
+                }
+                Spacer(minLength: 6)
+                Text(enabled ? "Enabled" : (denied ? "Settings" : "Turn On"))
+                    .font(Brand.font(11.5, weight: .bold))
+                    .foregroundStyle(enabled ? Brand.success : .white)
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 6)
+                    .background(
+                        Capsule().fill(enabled ? AnyShapeStyle(Brand.successBg) : AnyShapeStyle(Brand.buttonGradient))
+                    )
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
