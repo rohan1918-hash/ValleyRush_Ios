@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Valley Rush</string>
+	<key>CFBundleIconName</key>
+	<string>AppIcon</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.7</string>
+	<key>CFBundleVersion</key>
+	<string>11</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Valley Rush uses your location to set your delivery address and show nearby shops.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Valley Rush uses your location to set your delivery address and show nearby shops.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.valleyrush.customer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>valleyrush</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.google.oauth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.1052877870988-o1nges5odce8mulvc9k3lfh5jru1t3ho</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>phonepe</string>
+		<string>tez</string>
+		<string>paytmmp</string>
+		<string>bhim</string>
+		<string>paytm</string>
+		<string>gpay</string>
+		<string>amazonpay</string>
+		<string>credpay</string>
+		<string>tel</string>
+		<string>mailto</string>
+	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Fonts/Poppins-Regular.ttf</string>
+		<string>Fonts/Poppins-Medium.ttf</string>
+		<string>Fonts/Poppins-SemiBold.ttf</string>
+		<string>Fonts/Poppins-Bold.ttf</string>
+		<string>Fonts/Poppins-BoldItalic.ttf</string>
+		<string>Fonts/Poppins-ExtraBold.ttf</string>
+		<string>Fonts/Poppins-ExtraBoldItalic.ttf</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,10 @@
+version: 1
+bundleID: com.valleyrush.customer
+product: ValleyRush
+infoPath: App-Info.plist
+iconPath: Resources/AppIcon.png
+resources:
+  - Resources/vr_mark.png
+  - Resources/vr_mark_white.png
+  - Resources/Fonts
+  - Resources/PrivacyInfo.xcprivacy
